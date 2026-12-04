@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список для чтения</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <h1>Список для чтения</h1>
+            <p>Добавляйте книги и отмечайте прочитанное</p>
+        </header>
+
+        <section class="panel" aria-labelledby="add-heading">
+            <h2 id="add-heading">Новая запись</h2>
+            <form id="book-form">
+                <label for="book-title">Название</label>
+                <div class="add-row">
+                    <input id="book-title" name="title" type="text" placeholder="Введите название" autocomplete="off">
+                    <button class="button button-add" type="submit">Добавить</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="list-heading">
+            <div class="section-heading">
+                <h2 id="list-heading">Мои записи</h2>
+                <div class="filters" aria-label="Фильтры записей">
+                    <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Все</button>
+                    <button class="filter-button" type="button" data-filter="unread" aria-pressed="false">К прочтению</button>
+                    <button class="filter-button" type="button" data-filter="read" aria-pressed="false">Прочитано</button>
+                </div>
+            </div>
+            <div id="book-list" class="book-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel messages-panel" aria-labelledby="messages-heading">
+            <h2 id="messages-heading">Сообщения</h2>
+            <div id="messages" class="messages" role="status" aria-live="polite">Добавьте первую запись.</div>
+        </section>
+
+    </main>
+</body>
+</html>
